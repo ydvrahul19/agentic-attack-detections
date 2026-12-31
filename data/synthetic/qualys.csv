@@ -1,0 +1,7 @@
+EC2 Instance ID,IP,QID,Title,CVE ID,CVSS3 Base
+i-0aa11bb22cc33dd44,10.99.0.31,900001,HTTP/2 Rapid Reset denial of service,CVE-2023-44487,7.5
+i-0bb22cc33dd44ee55,10.99.0.41,900002,curl SOCKS5 heap overflow,CVE-2023-38545,9.8
+i-0456e4f5e2e94968b,10.99.0.6,900003,Apache Log4j2 remote code execution,CVE-2021-44228,10.0
+i-0d86861fb5c9d5184,10.99.0.23,900004,OpenSSH signal handler race (regreSSHion),CVE-2024-6387,8.1
+i-0cc33dd44ee55ff66,10.99.0.42,900005,Polkit pkexec privilege escalation,CVE-2021-4034,7.8
+i-0ee55ff6600771188,10.99.0.50,900006,SMB signing not required,,5.3

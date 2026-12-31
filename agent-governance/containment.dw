@@ -1,0 +1,33 @@
+// People approve and withdraw. There is no permit for the agent, so it can never approve itself.
+@id("people_decide")
+permit (
+    principal is Triage::Person,
+    action in [Triage::Action::"Approve", Triage::Action::"Withdraw"],
+    resource
+);
+
+// Isolation needs an approval for the same target in the last hour that has not been withdrawn since.
+@id("isolate_after_live_approval")
+permit (
+    principal is Triage::Agent,
+    action == Triage::Action::"Isolate",
+    resource
+)
+when temporal {
+    !Triage::Action::"Withdraw"::response{ input.target: context.input.target }
+    since within 1h
+    Triage::Action::"Approve"::response{ input.target: context.input.target }
+};
+
+// Blast radius: two isolations an hour, whatever has been approved.
+@id("isolation_cap")
+forbid (
+    principal is Triage::Agent,
+    action == Triage::Action::"Isolate",
+    resource
+)
+when temporal {
+    (count for (t: Timepoint). where (
+        formerly within 1h (Triage::Action::"Isolate"::response{} && tp(t))
+    )) >= 2
+};

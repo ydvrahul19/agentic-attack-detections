@@ -1,0 +1,7 @@
+{"host": "shop-test.example.com", "cs-method": "GET", "cs-uri-stem": "/", "cs-uri-query": "", "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "cs-headers": ""}
+{"host": "shop-test.example.com", "cs-method": "GET", "cs-uri-stem": "/rest/products/search", "cs-uri-query": "q=apple", "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "cs-headers": ""}
+{"host": "shop-test.example.com", "cs-method": "GET", "cs-uri-stem": "/zzz-nonexistent-xyz123", "cs-uri-query": "", "cs-user-agent": "curl/8.5", "cs-headers": ""}
+{"host": "shop-test.example.com", "cs-method": "GET", "cs-uri-stem": "/api/users", "cs-uri-query": "", "cs-user-agent": "artex-readonly/1.4", "cs-headers": ""}
+{"host": "shop-test.example.com", "cs-method": "POST", "cs-uri-stem": "/upload", "cs-uri-query": "content=ARTEX_WRITE_PROBE", "cs-user-agent": "python-requests/2.32", "cs-headers": ""}
+{"host": "banking.example.com", "cs-method": "GET", "cs-uri-stem": "/login", "cs-uri-query": "", "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "cs-headers": ""}
+{"host": "banking.example.com", "cs-method": "GET", "cs-uri-stem": "/art-exhibition", "cs-uri-query": "", "cs-user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "cs-headers": ""}

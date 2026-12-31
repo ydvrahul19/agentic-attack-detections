@@ -1,0 +1,47 @@
+namespace Triage {
+  type TargetInput = {
+    target: String
+  };
+
+  type EmptyOutput = {  };
+
+  type SystemContext = {
+    now: datetime
+  };
+
+  entity Gateway;
+
+  entity Agent;
+
+  entity Person;
+
+  action "Approve" appliesTo {
+    principal: [Person, Agent],
+    resource: [Gateway],
+    context: {
+      input: TargetInput,
+      output?: EmptyOutput,
+      system: SystemContext
+    }
+  };
+
+  action "Withdraw" appliesTo {
+    principal: [Person, Agent],
+    resource: [Gateway],
+    context: {
+      input: TargetInput,
+      output?: EmptyOutput,
+      system: SystemContext
+    }
+  };
+
+  action "Isolate" appliesTo {
+    principal: [Person, Agent],
+    resource: [Gateway],
+    context: {
+      input: TargetInput,
+      output?: EmptyOutput,
+      system: SystemContext
+    }
+  };
+}

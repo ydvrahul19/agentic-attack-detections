@@ -1,0 +1,11 @@
+{
+ "data": [
+  {
+   "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-claims/providers/Microsoft.Compute/virtualMachines/azure-claims-01",
+   "name": "azure-claims-01",
+   "privateIp": "10.98.0.5",
+   "publicIp": "20.0.0.10",
+   "powerState": "VM running"
+  }
+ ]
+}

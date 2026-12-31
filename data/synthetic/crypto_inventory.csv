@@ -1,0 +1,6 @@
+service,key_exchange,signature,data_retention_years,data_class
+banking-web,X25519,RSA-2048,10,transaction history
+payments-api,X25519MLKEM768,ECDSA-P256,10,cardholder data
+claims-archive,RSA-2048,RSA-2048,25,health records
+marketing-web,X25519,ECDSA-P256,0,public content
+otp-service,ECDHE-P256,ECDSA-P256,0,one-time codes

@@ -1,0 +1,125 @@
+{
+ "Findings": [
+  {
+   "SchemaVersion": "2018-10-08",
+   "ProductName": "GuardDuty",
+   "Title": "Instance credentials used from an outside address",
+   "Severity": {
+    "Label": "HIGH"
+   },
+   "Resources": [
+    {
+     "Id": "arn:aws:ec2:us-west-2:111122223333:instance/i-0456e4f5e2e94968b"
+    }
+   ],
+   "RecordState": "ACTIVE",
+   "Types": [
+    "TTPs/Credential Access/UnauthorizedAccess:IAMUser-InstanceCredentialExfiltration.OutsideAWS"
+   ]
+  },
+  {
+   "SchemaVersion": "2018-10-08",
+   "ProductName": "GuardDuty",
+   "Title": "EC2 instance is contacting a command and control server",
+   "Severity": {
+    "Label": "HIGH"
+   },
+   "Resources": [
+    {
+     "Id": "arn:aws:ec2:us-west-2:111122223333:instance/i-0cc33dd44ee55ff66"
+    }
+   ],
+   "RecordState": "ACTIVE",
+   "Types": [
+    "TTPs/Command and Control/Backdoor:EC2-C&CActivity.B"
+   ]
+  },
+  {
+   "SchemaVersion": "2018-10-08",
+   "ProductName": "GuardDuty",
+   "Title": "Unusual port probe",
+   "Severity": {
+    "Label": "LOW"
+   },
+   "Resources": [
+    {
+     "Id": "arn:aws:ec2:us-west-2:111122223333:instance/i-0bb22cc33dd44ee55"
+    }
+   ],
+   "RecordState": "ACTIVE",
+   "Types": [
+    "TTPs/Discovery/Recon:EC2-PortProbeUnprotectedPort"
+   ]
+  },
+  {
+   "SchemaVersion": "2018-10-08",
+   "ProductName": "Inspector",
+   "Title": "CVE-2023-44487 - nghttp2",
+   "Severity": {
+    "Label": "HIGH"
+   },
+   "Resources": [
+    {
+     "Id": "arn:aws:ec2:us-west-2:111122223333:instance/i-0aa11bb22cc33dd44"
+    }
+   ],
+   "RecordState": "ACTIVE",
+   "Vulnerabilities": [
+    {
+     "Id": "CVE-2023-44487",
+     "Cvss": [
+      {
+       "BaseScore": 7.5,
+       "Version": "3.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "SchemaVersion": "2018-10-08",
+   "ProductName": "Macie",
+   "Title": "The S3 object contains financial information",
+   "Severity": {
+    "Label": "HIGH"
+   },
+   "Resources": [
+    {
+     "Id": "arn:aws:s3:::customer-exports-example"
+    }
+   ],
+   "RecordState": "ACTIVE",
+   "Types": [
+    "Sensitive Data Identifications/Financial"
+   ]
+  },
+  {
+   "SchemaVersion": "2018-10-08",
+   "ProductName": "Config",
+   "Title": "S3 bucket does not block public access",
+   "Severity": {
+    "Label": "HIGH"
+   },
+   "Resources": [
+    {
+     "Id": "arn:aws:s3:::customer-exports-example"
+    }
+   ],
+   "RecordState": "ACTIVE"
+  },
+  {
+   "SchemaVersion": "2018-10-08",
+   "ProductName": "Config",
+   "Title": "EBS default encryption is off",
+   "Severity": {
+    "Label": "MEDIUM"
+   },
+   "Resources": [
+    {
+     "Id": "arn:aws:ec2:us-west-2:111122223333:instance/i-0bb22cc33dd44ee55"
+    }
+   ],
+   "RecordState": "ARCHIVED"
+  }
+ ]
+}

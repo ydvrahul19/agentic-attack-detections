@@ -1,0 +1,20 @@
+title: Honeytoken AWS Access Key Used
+id: 5f3c1f0e-8a55-4b0e-9d39-0c6a7b0e2f11
+status: experimental
+description: |
+    Any use of a planted AWS access key. Nothing legitimate holds the key, so one call is enough to alert.
+    Replace the key ID with your own decoy; the value here is AWS's documentation example.
+date: 2026-12-31
+tags:
+    - attack.credential-access
+    - attack.t1552.001
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        userIdentity.accessKeyId: 'AKIAIOSFODNN7EXAMPLE'
+    condition: selection
+falsepositives:
+    - An asset scanner or a person testing the decoy
+level: critical

@@ -1,0 +1,18 @@
+// Azure Resource Graph: one row per VM with its public address, if any. Save the output as azure_resource_graph.json.
+Resources
+| where type =~ 'microsoft.compute/virtualmachines'
+| mv-expand nic = properties.networkProfile.networkInterfaces
+| extend nicId = tolower(tostring(nic.id)), powerState = tostring(properties.extended.instanceView.powerState.displayStatus)
+| project id, name, powerState, nicId
+| join kind=leftouter (
+    Resources
+    | where type =~ 'microsoft.network/networkinterfaces'
+    | mv-expand ip = properties.ipConfigurations
+    | project nicId = tolower(id), privateIp = tostring(ip.properties.privateIPAddress), pipId = tolower(tostring(ip.properties.publicIPAddress.id))
+) on nicId
+| join kind=leftouter (
+    Resources
+    | where type =~ 'microsoft.network/publicipaddresses'
+    | project pipId = tolower(id), publicIp = tostring(properties.ipAddress)
+) on pipId
+| project id, name, privateIp, publicIp, powerState

@@ -1,0 +1,6 @@
+asset.aws_ec2_instance_id,asset.ipv4,plugin.id,plugin.name,plugin.cve,plugin.cvss3_base_score,plugin.vpr_score
+i-0456e4f5e2e94968b,10.99.0.6,800001,Apache Log4j2 remote code execution,CVE-2021-44228,10.0,10.0
+i-0bb22cc33dd44ee55,10.99.0.41,800002,curl SOCKS5 heap overflow,CVE-2023-38545,9.8,6.7
+i-0d69ab5857fc547d1,10.99.0.21,800003,Linux kernel Dirty Pipe,CVE-2022-0847,7.8,9.2
+i-0b3edce15280fee9d,10.99.0.22,800004,runc container breakout,CVE-2024-21626,8.6,7.4
+i-0b3edce15280fee9d,10.99.0.22,800005,TLS certificate expires soon,,4.0,

@@ -1,0 +1,22 @@
+{
+ "issues": [
+  {
+   "resourceId": "i-0dd44ee55ff660077",
+   "control": "PHP-FPM remote code execution on public workload",
+   "cve": "CVE-2019-11043",
+   "cvss": 9.8
+  },
+  {
+   "resourceId": "i-0456e4f5e2e94968b",
+   "control": "Instance role can read all secrets",
+   "cve": null,
+   "cvss": 7.0
+  },
+  {
+   "resourceId": "i-0d69ab5857fc547d1",
+   "control": "IMDSv1 enabled",
+   "cve": null,
+   "cvss": 6.5
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# Every number here is a judgement call, kept in one file so it can be argued with.
+owned_networks: ["192.0.2.0/24", "10.0.0.0/8"]   # the estate's own public and private ranges
+session_gap_hours: 12
+points: {informational: 1, low: 5, medium: 15, high: 25, critical: 40}
+severity: {medium: 25, high: 50, critical: 80}
+identity_memory: {days: 30, points: 50}   # distinct signals per identity across sessions; same bar as "high"
+behaviours:
+  tempo_calls_per_minute: 30
+  fanout_identities: 3
+asset_target_calls: [SendCommand, StartSession, SendSSHPublicKey, DescribeInstanceAttribute, ModifyInstanceAttribute, AssociateIamInstanceProfile]

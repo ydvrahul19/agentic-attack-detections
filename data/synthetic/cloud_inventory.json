@@ -1,0 +1,64 @@
+{
+ "instances": [
+  {
+   "resource_id": "i-0456e4f5e2e94968b",
+   "private_ip": "10.99.0.6",
+   "internet_exposed": true,
+   "state": "running"
+  },
+  {
+   "resource_id": "i-0d69ab5857fc547d1",
+   "private_ip": "10.99.0.21",
+   "internet_exposed": false,
+   "state": "running"
+  },
+  {
+   "resource_id": "i-0b3edce15280fee9d",
+   "private_ip": "10.99.0.22",
+   "internet_exposed": false,
+   "state": "running"
+  },
+  {
+   "resource_id": "i-0d86861fb5c9d5184",
+   "private_ip": "10.99.0.23",
+   "internet_exposed": true,
+   "state": "running"
+  },
+  {
+   "resource_id": "i-0aa11bb22cc33dd44",
+   "private_ip": "10.99.0.31",
+   "internet_exposed": true,
+   "state": "running"
+  },
+  {
+   "resource_id": "i-0bb22cc33dd44ee55",
+   "private_ip": "10.99.0.41",
+   "internet_exposed": false,
+   "state": "running"
+  },
+  {
+   "resource_id": "i-0cc33dd44ee55ff66",
+   "private_ip": "10.99.0.77",
+   "internet_exposed": false,
+   "state": "running"
+  },
+  {
+   "resource_id": "i-0dd44ee55ff660077",
+   "private_ip": "10.99.0.43",
+   "internet_exposed": true,
+   "state": "running"
+  },
+  {
+   "resource_id": "customer-exports-example",
+   "private_ip": null,
+   "internet_exposed": false,
+   "state": "active"
+  },
+  {
+   "resource_id": "i-0ff66007711882299",
+   "private_ip": "10.99.0.60",
+   "internet_exposed": true,
+   "state": "running"
+  }
+ ]
+}

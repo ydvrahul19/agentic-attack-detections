@@ -1,0 +1,18 @@
+[
+  {
+    "name": "get_backlog",
+    "description": "List prioritised vulnerability findings with the reason for each priority.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "priority": {"type": "string", "description": "P1, P2, P3 or P4. Leave out for all."},
+        "limit": {"type": "integer", "description": "1 to 50. Default 20."}
+      }
+    }
+  },
+  {
+    "name": "get_campaigns",
+    "description": "List high and critical attack campaigns with evidence event IDs.",
+    "inputSchema": {"type": "object", "properties": {}}
+  }
+]

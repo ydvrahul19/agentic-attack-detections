@@ -1,0 +1,16 @@
+// The built-in schema pins callerPrincipal, so each caller sees only its own history. An approval is made by one
+// principal and used by another, so this schema leaves the caller unpinned and correlation is done on the target.
+decision event <A>::request {
+    ...inputs(A),
+    callerPrincipal: principalType(A),
+    callerResource: resourceType(A),
+    requestId: String,
+}
+
+event <A>::response {
+    ...inputs(A),
+    ...outputs(A),
+    callerPrincipal: principalType(A),
+    callerResource: resourceType(A),
+    requestId: String,
+}

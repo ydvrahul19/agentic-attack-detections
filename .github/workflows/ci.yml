@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: open-policy-agent/setup-opa@v2
+        with: {version: "1.9.0"}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tools/export_rules.py tests/test_pipeline.py tests/test_integrations.py
+      - run: opa fmt --fail --list policy && opa test policy
+      - run: pytest -q tests/test_pipeline.py tests/test_integrations.py
+      - name: Detection quality gate
+        run: risk-accel evaluate
+      - name: SIEM exports are up to date
+        run: python tools/export_rules.py && git diff --exit-code exports
+      - run: docker build -t risk-accel . && docker run --rm risk-accel
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v1
+      - run: tofu -chdir=infra init -backend=false && tofu -chdir=infra fmt -check && tofu -chdir=infra validate
